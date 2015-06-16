@@ -94,4 +94,4 @@ It is very likely that you're not the only one working on your project. In a sit
 - Put `lazy val mainRunner = ...` lines into it
 - Add `idea.sbt` to `.gitignore` or `.hgignore`
 
-Now you won't spam `build.sbt`, but still be able to develop in IDEA.
+Thanks to SBT multiple .sbt files are concatenated into one and interpreted. Now you won't spam `build.sbt`, but still be able to develop in IDEA.
