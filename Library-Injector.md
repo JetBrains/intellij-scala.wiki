@@ -1,36 +1,49 @@
-## TL;DR
-* Write a manifest describing your injector
-* Give it a name of "intellij-compat.xml" and put inside META-INF folder in your library jar
-* Put injector source files alongside with the manifest
+## Setting up the project
+
+* Insert into `project/plugins.sbt`:
+```Scala
+addSbtPlugin("org.jetbrains" % "sbt-idea-plugin" % "1.1.0")
+```
+* define IDEA version you wish to build against, add plugin dependency and disable cross-paths
+```Scala
+ideaBuild := "181.4203.519"
+ideaExternalPlugins += IdeaPlugin.Id("Scala", "org.intellij.scala")
+crossPaths := false
+```
+
+* set project name to your library name with an "-ijext" suffix and version to your library version
+
+## Available extension points
+
+- `ScalaMacroTypeable` - provide return types for whitebox macro
+- `ScalaMacroExpandable` - provide expansions for whitebox macro
+- `SyntheticMembersInjector` - inject members into classes\objects\traits
+- `BundledInspectionBase` - custom code inspections
+- more to come  
 
 ## Manifest
 An example manifest goes like this:
 ```
 <intellij-compat>
-    <scala-plugin since-version="2016.2.1" until-version="2016.3.0">
-        <psi-injector interface="org.jetbrains.plugins.scala.lang.psi.impl.toplevel.typedef.SyntheticMembersInjector"
-         implementation="com.foo.bar.Implementation">
-            <source>META-INF/Implementation.scala</source>
-            <source>META-INF/Foo.scala</source>
-        </psi-injector>
-    </scala-plugin>
+    <name>Shapeless support</name>
+    <description>This provides type inference for shapless macros</description>
+    <version>3.2.2-1</version>
+    <vendor>JetBrains</vendor>
+    <ideaVersion since-build="2018.1.0" until-build="2018.2.0">
+        <extension interface="org.jetbrains.plugins.scala.lang.macros.evaluator.ScalaMacroTypeable"
+                   implementation="org.jetbrains.shapeless.ShapelessMaterializeGeneric">
+            <description>Support for Generic macro</description>
+        </extension>
+    </ideaVersion>
 </intellij-compat>
 ```
 Where:
-* `since-version` and `until-version` stand for versions of Scala plugin on which given injector should be loaded
-* `interface` attribute of `psi-injector` tag basically specifies an extension point in Scala plugin
+* `since-version` and `until-version` stand for versions of IntelliJ IDEA on which given injector should be loaded
+* `interface` attribute of `extension` tag basically specifies an extension point in Scala plugin
 * `implementation` attribute specifies an actual class of your injector which will be loaded by plugin
-* `source` tags are used to specify source root paths(or single source files) for your injector to be compiled
-* note that there can be multiple `scala-plugin` sections if you wish to support multiple versions of IDEA as well as multiple `psi-injector` sections inside `scala-plugin`
+* note that there can be multiple `ideaVersion` sections if you wish to support multiple versions of IDEA as well as multiple `extension` sections inside `ideaVersion`
 
 ## Usage
-After opening a project of modifying libraries, Scala plugin will scan for libraries with a "intellij-compat.xml" file.
+After opening a project of modifying libraries, Scala plugin will search for libraries using the patterns specified in "Settings -> Scala -> Extensions -> Manage search patterns"
 
-If this file exists and is a valid injector manifest, Scala plugin will then notify the user that one can activate code analysis extensions provided by the library and suggest reviewing sources of the injector to decide whether to use it or not.
-
-If user accepts the code, it will then be compiled and saved to the injector cache.
-Compiled injectors can be managed from the "Extensions" tab on Scala plugin settings page.
-
-## Known issues
-* XML - this will likely be replaced by SBT if performance drops are negligible enough
-* injectors are currently managed on per-jar basis rather than per-injector
+If such libraries have been found and have a valid injector manifest, Scala plugin will then notify the user that one can activate code analysis extensions provided by the library and suggest enabling them.
