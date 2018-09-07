@@ -15,10 +15,10 @@ crossPaths := false
 
 ## Available extension points
 
-- `ScalaMacroTypeable` - provide return types for whitebox macro
-- `ScalaMacroExpandable` - provide expansions for whitebox macro
-- `SyntheticMembersInjector` - inject members into classes\objects\traits
-- `BundledInspectionBase` - custom code inspections
+- [`ScalaMacroTypeable`](https://github.com/JetBrains/intellij-scala/blob/ebb937570cdaadac9e8b74e2b3bd79de9e01b195/scala/scala-impl/src/org/jetbrains/plugins/scala/lang/macros/evaluator/ScalaMacroTraits.scala) - provide return types for whitebox macro
+- [`ScalaMacroExpandable`](https://github.com/JetBrains/intellij-scala/blob/ebb937570cdaadac9e8b74e2b3bd79de9e01b195/scala/scala-impl/src/org/jetbrains/plugins/scala/lang/macros/evaluator/ScalaMacroTraits.scala) - provide expansions for whitebox macro
+- [`SyntheticMembersInjector`](https://github.com/JetBrains/intellij-scala/blob/e786675a239be513f66070797898c38cf9e0a7d2/scala/scala-impl/src/org/jetbrains/plugins/scala/lang/psi/impl/toplevel/typedef/SyntheticMembersInjector.scala#L22) - inject members into classes\objects\traits
+- [`BundledInspectionBase`](https://github.com/JetBrains/intellij-scala/blob/7721e3dbf5a73acb4f95f8f9fd75100ef94b9048/scala/scala-impl/src/org/jetbrains/plugins/scala/codeInspection/bundled/BundledInspectionBase.scala#L10) - custom code inspections
 - more to come  
 
 ## Manifest
