@@ -47,3 +47,6 @@ Where:
 After opening a project of modifying libraries, Scala plugin will search for libraries using the patterns specified in "Settings -> Scala -> Extensions -> Manage search patterns"
 
 If such libraries have been found and have a valid injector manifest, Scala plugin will then notify the user that one can activate code analysis extensions provided by the library and suggest enabling them.
+
+## Example project
+There is a sample project that one can import and play with [here](https://github.com/mutcianm/ijext-sample-project)
