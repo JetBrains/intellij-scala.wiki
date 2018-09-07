@@ -13,6 +13,8 @@ crossPaths := false
 
 * set project name to your library name with an "-ijext" suffix and version to your library version
 
+* enable extensions loading under `File | Settings | Languages & Frameworks | Scala | Extensions`
+
 ## Available extension points
 
 - [`ScalaMacroTypeable`](https://github.com/JetBrains/intellij-scala/blob/ebb937570cdaadac9e8b74e2b3bd79de9e01b195/scala/scala-impl/src/org/jetbrains/plugins/scala/lang/macros/evaluator/ScalaMacroTraits.scala) - provide return types for whitebox macro - [example](https://github.com/JetBrains/intellij-scala/blob/ebb937570cdaadac9e8b74e2b3bd79de9e01b195/scala/scala-impl/src/org/jetbrains/plugins/scala/lang/macros/evaluator/impl/ShapelessMaterializeGeneric.scala#L15)
