@@ -2,7 +2,7 @@
 
 * Insert into `project/plugins.sbt`:
 ```Scala
-addSbtPlugin("org.jetbrains" % "sbt-idea-plugin" % "1.1.0")
+addSbtPlugin("org.jetbrains" % "sbt-idea-plugin" % "2.2.4")
 ```
 * define IDEA version you wish to build against, add plugin dependency and disable cross-paths
 ```Scala
