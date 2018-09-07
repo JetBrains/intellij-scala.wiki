@@ -6,7 +6,7 @@ addSbtPlugin("org.jetbrains" % "sbt-idea-plugin" % "1.1.0")
 ```
 * define IDEA version you wish to build against, add plugin dependency and disable cross-paths
 ```Scala
-ideaBuild := "181.4203.519"
+ideaBuild in ThisBuild := "181.4203.519"
 ideaExternalPlugins += IdeaPlugin.Id("Scala", "org.intellij.scala")
 crossPaths := false
 ```
