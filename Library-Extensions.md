@@ -1,13 +1,16 @@
 ## Setting up the project
 
+Latest [sbt-idea-plugin](https://github.com/JetBrains/sbt-idea-plugin) version: [ ![Version](https://api.bintray.com/packages/sbt/sbt-plugin-releases/sbt-idea-plugin/images/download.svg) ](https://bintray.com/jetbrains/sbt-plugins/sbt-idea-plugin/_latestVersion) 
+
 * Insert into `project/plugins.sbt`:
 ```SBT
-addSbtPlugin("org.jetbrains" % "sbt-idea-plugin" % "2.2.8")
+addSbtPlugin("org.jetbrains" % "sbt-idea-plugin" % LATEST_VERSION)
 ```
+* Enable the plugin via `enablePlugins(SbtIdeaPlugin)`
 * define IDEA version you wish to build against and add plugin dependency
 ```SBT
-ideaBuild in ThisBuild := "183.4284.118"
-ideaExternalPlugins    += IdeaPlugin.Id("Scala", "org.intellij.scala")
+intellijBuild in ThisBuild := "183.4284.118" // specify IDEA version you want to build against
+intellijExternalPlugins    += "org.intellij.scala".toPlugin
 ```
 
 ## Available extension points
